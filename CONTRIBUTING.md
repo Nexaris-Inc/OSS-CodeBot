@@ -6,6 +6,8 @@ Rust stable・Python 3.11以降を使います。Linuxのビルド依存は[READ
 cargo fmt --all --check
 cargo test --workspace --locked
 cargo build --workspace --locked
+cargo test -p codebot-drivers
+cargo test -p codebot-kernel --lib
 python -m unittest discover -s scripts/transformers/tests -p 'test_*.py'
 python -m unittest discover -s scripts/tests -p 'test_*.py'
 ```

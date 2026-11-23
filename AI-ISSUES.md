@@ -1,9 +1,9 @@
 # Issue・開発タスク一覧
 
-最終更新: 2026-11-09（日本時間）
+最終更新: 2026-11-23（日本時間）
 
 開発タスクはこのファイルと `docs/tasks/` のMarkdownで管理する。
-全20件中、完了14件・残り6件（アプリ4件、将来構想2件）。
+全22件中、完了16件・残り6件（アプリ4件、将来構想2件）。
 各リンク先に現状・完了条件・依存関係・検証結果を記載する。
 `CB-003`などはファイル管理用のIDで、GitHubのIssue番号とは異なる。
 
@@ -17,13 +17,15 @@
 
 - [ ] [CB-017：3 OS向け配布パッケージ・リリース手順](docs/tasks/CB-017.md) — 生成処理・4target CI・手順を実装。Linux版を展開して起動確認。本体ライセンス、他OS/新規環境検証が残る。
 
-## 将来構想：別プロジェクト
+## 将来構想：OS・ドライバー拡張
 
-- [ ] [FUT-OS-001：独自OSの仕様・最小起動までのタスク分割](docs/tasks/FUT-OS-001.md)
-- [ ] [FUT-DRV-001：独自ドライバーの対象・インターフェース策定](docs/tasks/FUT-DRV-001.md)
+- [ ] [FUT-OS-002：物理フレームアロケータ・ページテーブルマッピングの実装](docs/tasks/FUT-OS-002.md) — 開発中。
+- [ ] [FUT-DRV-002：PS/2 キーボードドライバーとIRQ 1割り込み処理の実装](docs/tasks/FUT-DRV-002.md) — 開発中。
 
 ## 完了
 
+- [x] [FUT-DRV-001：独自ドライバーの対象・インターフェース策定](docs/tasks/FUT-DRV-001.md) — 2026-11-23。16550 UART COM1およびVGA 80x25テキストバッファドライバー、`PortIo`抽象化層、`DriverManager`、`MultiplexedConsole`を`crates/codebot-drivers`に実装・ホストMockテスト完了。
+- [x] [FUT-OS-001：独自OSの仕様・最小起動までのタスク分割](docs/tasks/FUT-OS-001.md) — 2026-11-23。CodeBot OS (x86_64) の仕様策定（Phase 0）完了、最小起動マイクロカーネル（GDT, IDT, Multiboot2, `kprint!`ロギング, `#[panic_handler]`）を`crates/codebot-kernel`に実装・検証完了。
 - [x] [CB-018：権限を明示するプラグイン拡張](docs/tasks/CB-018.md) — 2026-11-09。実装・Wasm制限と権限の自動検証・Linux実GUI/CLIで導入/実行/削除と確認付き変更を検証完了。他OS実画面は未検証。
 - [x] [CB-015：Responses API・共通ツール呼び出し](docs/tasks/CB-015.md) — 2026-11-09。実装・4形式の模擬APIとLinux実GUI/CLI検証完了。各社実APIのモデル互換性は未検証。
 - [x] [CB-007：モデル取得再開・分割GGUF・キャッシュ管理](docs/tasks/CB-007.md) — 2026-11-09。実装・模擬HTTPとLinux実GUI/CLI検証完了。Hugging Face実通信・学習済み分割GGUF推論は未検証。
@@ -37,8 +39,7 @@
 - [x] [CB-004：チャット保存・再開・名前変更・削除・書き出し](docs/tasks/CB-004.md) — 2026-11-09。実装・検証完了。
 - [x] [CB-008：作業フォルダ・ファイル読み込み](docs/tasks/CB-008.md) — 2026-11-09。実装・検証完了。
 - [x] [CB-009：ファイルを使うコード説明・ログ解析・レビュー](docs/tasks/CB-009.md) — 2026-11-09。実装・検証完了。
-
-- [x] [CB-003：Markdown・コードブロック表示・コピー](docs/tasks/CB-003.md) — 2026-11-09。[実装コミット f089a62](https://github.com/FuelSurcharge/OSS-CodeBot/commit/f089a62)。Rustテスト32件・ビルド成功、Linuxの通常サイズと700×540で表示確認。
+- [x] [CB-003：Markdown・コードブロック表示・コピー](docs/tasks/CB-003.md) — 2026-11-09。[実装コミット f089a62](https://github.com/Nexaris-Inc/OSS-CodeBot/commit/f089a62)。Rustテスト32件・ビルド成功、Linuxの通常サイズと700×540で表示確認。
 
 ## 既存GitHub Issueとの対応
 
@@ -47,12 +48,12 @@ GitHub Issue本体の最新状態は未取得。この表は関連する作業�
 
 | GitHub Issue | 内容 | 関連するファイル管理タスク |
 |---|---|---|
-| [#2](https://github.com/FuelSurcharge/OSS-CodeBot/issues/2) | 初期アーキテクチャの定義 | 初期設計書と既存のRust共通コア・CLI・GUI。Issue本文の完了条件は未確認 |
-| [#3](https://github.com/FuelSurcharge/OSS-CodeBot/issues/3) | ソースコード生成・修正 | CB-009、CB-010 |
-| [#4](https://github.com/FuelSurcharge/OSS-CodeBot/issues/4) | GitHubリポジトリ連携 | CB-012、CB-013 |
-| [#5](https://github.com/FuelSurcharge/OSS-CodeBot/issues/5) | 自動コードレビュー・不具合検出 | CB-009 |
-| [#6](https://github.com/FuelSurcharge/OSS-CodeBot/issues/6) | 独自OS開発 | FUT-OS-001 |
-| [#7](https://github.com/FuelSurcharge/OSS-CodeBot/issues/7) | 独自ドライバー開発 | FUT-DRV-001 |
+| [#2](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/2) | 初期アーキテクチャの定義 | 初期設計書と既存のRust共通コア・CLI・GUI。Issue本文の完了条件は未確認 |
+| [#3](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/3) | ソースコード生成・修正 | CB-009、CB-010 |
+| [#4](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/4) | GitHubリポジトリ連携 | CB-012、CB-013 |
+| [#5](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/5) | 自動コードレビュー・不具合検出 | CB-009 |
+| [#6](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/6) | 独自OS開発 | FUT-OS-001 (完了), FUT-OS-002 |
+| [#7](https://github.com/Nexaris-Inc/OSS-CodeBot/issues/7) | 独自ドライバー開発 | FUT-DRV-001 (完了), FUT-DRV-002 |
 
 CB-003は上記6件のいずれかを単独で解決する変更ではない。
 
@@ -63,4 +64,4 @@ CB-003は上記6件のいずれかを単独で解決する変更ではない。
 3. 完了したタスクをこの一覧の「完了」へ移し、件数と日付を更新する。
 4. ファイルの変更をコミットしてpushする。GitHub Issueの状態変更は別途行った場合だけ記録する。
 
-関連文書: [初期設計](docs/OSS_CodeBot_DESIGN.md)、[GUI方針](DESIGN.md)、[独自OS・ドライバーのロードマップ](OSS_CodeBot_ROADMAP.md)。
+関連文書: [初期設計](docs/OSS_CodeBot_DESIGN.md)、[GUI方針](DESIGN.md)、[独自OS・ドライバーのロードマップ](OSS_CodeBot_ROADMAP.md)、[OS・ドライバー詳細設計](docs/OS_DRIVER_DESIGN.md)。

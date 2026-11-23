@@ -1,0 +1,8 @@
+[package]
+name = "codebot-drivers"
+version.workspace = true
+edition.workspace = true
+authors = ["Nexaris-Inc"]
+description = "Hardware driver framework and core drivers (16550 UART, VGA Text Buffer) for CodeBot OS"
+
+[dependencies]

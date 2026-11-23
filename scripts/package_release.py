@@ -141,7 +141,7 @@ def package(root, binaries, out, target, profile, development, report, metadata)
             contents.mkdir(parents=True)
             with (contents / "Info.plist").open("wb") as stream:
                 plistlib.dump({"CFBundleExecutable": "codebot-gui", "CFBundleName": "CodeBot",
-                               "CFBundleIdentifier": "io.github.fuelsurcharge.codebot",
+                               "CFBundleIdentifier": "io.github.nexaris_inc.codebot",
                                "CFBundlePackageType": "APPL", "CFBundleShortVersionString": version,
                                "CFBundleVersion": version, "LSMinimumSystemVersion": "11.0",
                                "NSHighResolutionCapable": True}, stream)

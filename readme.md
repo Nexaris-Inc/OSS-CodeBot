@@ -12,6 +12,11 @@ cargo run -p codebot-cli -- "Permission denied"
 printf 'file not found' | cargo run -p codebot-cli
 cargo run -p codebot-cli -- --config config/config.example.toml "エラー"
 cargo run -p codebot-gui
+
+# CodeBot OS (独自OS・独自ドライバー) のホストテスト & QEMU起動
+cargo test -p codebot-drivers
+cargo test -p codebot-kernel --lib
+python scripts/os/run_qemu.py --build
 ```
 
 CLIのみならGUIライブラリやディスプレイは不要です。GUIにはデスクトップ環境が必要です。
@@ -31,6 +36,10 @@ WindowsはユーザーのAppData、macOSはApplication Support、LinuxはXDG_CON
 
 ## 現在の機能
 
+- 独自OS・独自ドライバー（[OSS_CodeBot_ROADMAP.md](OSS_CodeBot_ROADMAP.md) / [設計書](docs/OS_DRIVER_DESIGN.md)）:
+  - `crates/codebot-kernel`: Rust `no_std` 製の x86_64 マイクロカーネル。Multiboot2対応、GDT/IDT初期化、`kprint!`/`kprintln!` ロギング基盤、`#[panic_handler]` を実装。
+  - `crates/codebot-drivers`: 16550 UART シリアルポートドライバー（COM1）、VGA 80x25 テキストバッファドライバー、`Driver` / `CharOutput` トレイト、ホストテスト用 `MockPortIo` を実装。
+  - QEMUエミュレータ起動スクリプト: `python scripts/os/run_qemu.py`
 - CLI引数／標準入力、GUIからの入力
 - permission denied、not found、一般的なエラーの確認手順提示
 - 共通TOML設定、文字数制限、プロバイダーtrait

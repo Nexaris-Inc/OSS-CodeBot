@@ -8,3 +8,5 @@ edition = "2021"
 
 [workspace.dependencies]
 codebot-core = { path = "crates/codebot-core" }
+codebot-drivers = { path = "crates/codebot-drivers" }
+codebot-kernel = { path = "crates/codebot-kernel" }

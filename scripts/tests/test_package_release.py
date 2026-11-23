@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import plistlib
 import struct
@@ -109,7 +110,7 @@ class PackageTests(unittest.TestCase):
                     with (folder / "CodeBot.app/Contents/Info.plist").open("rb") as stream:
                         self.assertEqual(plistlib.load(stream)["CFBundleExecutable"], "codebot-gui")
                     self.assertTrue((folder / "CodeBot.app/Contents/MacOS/codebot-cli").is_file())
-                if platform == "linux":
+                if platform == "linux" and os.name != "nt":
                     self.assertTrue((folder / "CodeBot.sh").stat().st_mode & 0o111)
                     self.assertTrue((folder / "bin/codebot-cli").stat().st_mode & 0o111)
 

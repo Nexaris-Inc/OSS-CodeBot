@@ -1,0 +1,13 @@
+[package]
+name = "codebot-kernel"
+version.workspace = true
+edition.workspace = true
+authors = ["Nexaris-Inc"]
+description = "Microkernel and Core Operating System for CodeBot OS"
+
+[dependencies]
+codebot-drivers = { path = "../codebot-drivers" }
+
+[features]
+default = []
+qemu-test = []

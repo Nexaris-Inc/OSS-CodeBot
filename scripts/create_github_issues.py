@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 
-REPOSITORY = "FuelSurcharge/OSS-CodeBot"
+REPOSITORY = "Nexaris-Inc/OSS-CodeBot"
 TASK_DIR = Path(__file__).resolve().parents[1] / "docs" / "tasks"
 MARKER = re.compile(r"<!-- codebot-task:([A-Z0-9-]+) -->")
 
@@ -82,7 +82,7 @@ def publish(tasks):
             body += "\n\n依存Issue:\n\n" + "\n".join(
                 f"- {mapped[dep]}" for dep in ready["dependencies"])
         body += "\n\n作成根拠: 実装基準コミット " + (
-            "https://github.com/FuelSurcharge/OSS-CodeBot/commit/8647f96"
+            "https://github.com/Nexaris-Inc/OSS-CodeBot/commit/8647f96"
             " とリポジトリ内の設計書・ロードマップ。\n")
         payload = {"title": ready["title"], "body": body}
         with tempfile.TemporaryDirectory(prefix="codebot-issues-") as directory:
